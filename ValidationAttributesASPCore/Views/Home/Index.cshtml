@@ -1,0 +1,48 @@
+﻿@model ValidationAttributesASPCore.Models.Student
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center">Student Registration Form</h2>
+    <hr />
+     @* <div asp-validation-summary="All" style="color:yellowgreen;"> </div> *@
+    <form asp-controller="Home" asp-action="Index" method="post">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" placeholder="Enter your Name" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+        <br />
+
+        <input asp-for="Email" class="form-control" placeholder="Enter your Email" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+        <br />
+
+        <input asp-for="Age" class="form-control" placeholder="Enter your Age" />
+        <span asp-validation-for="Age" class="text-danger"></span>
+        <br />
+
+        <input asp-for="Password" class="form-control" placeholder="Enter Password" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+        <br />
+
+        <label asp-for="ConfirmPassword"></label>
+        <input asp-for="ConfirmPassword" class="form-control" placeholder="Confirm Password" />
+        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+        <br />
+
+        <input asp-for="IndianNumber" class="form-control" placeholder="Enter Indian Mobile Number" />
+        <span asp-validation-for="IndianNumber" class="text-danger"></span>
+        <br />
+
+        <input asp-for="WebsitesURL" class="form-control" placeholder="Enter Website URL " />
+        <span asp-validation-for="WebsitesURL" class="text-danger"></span>
+        <br />
+
+        <button type="submit" class="btn btn-primary w-100">Submit</button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
